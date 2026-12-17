@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8.0
+    cpus: '2'
+    mem_limit: 4G
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - ./.docker_data/mysql:/var/lib/mysql
+
+  mongo:
+    image: mongo:latest
+    cpus: '2'
+    mem_limit: 4G
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - ./.docker_data/mongo:/data/db
